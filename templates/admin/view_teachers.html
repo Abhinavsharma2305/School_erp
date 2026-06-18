@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}
+View Teachers
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    View Teachers
+
+</h2>
+
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Filter Teachers
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Department
+
+                    </label>
+
+                    <select name="department" class="form-select" required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option value="Mathematics">
+                            Mathematics
+                        </option>
+
+                        <option value="Science">
+                            Science
+                        </option>
+
+                        <option value="English">
+                            English
+                        </option>
+
+                        <option value="Social Studies">
+                            Social Studies
+                        </option>
+
+                        <option value="Computer Science">
+                            Computer Science
+                        </option>
+
+                        <option value="Physical Education">
+                            Physical Education
+                        </option>
+
+                        <option value="Arts">
+                            Arts
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-6 d-flex align-items-end">
+
+                    <button type="submit" class="btn btn-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+{% if teachers %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        Teachers List
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Phone</th>
+
+                        <th>Email</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for teacher in teachers %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ teacher[0] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ teacher[1] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ teacher[2] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ teacher[3] }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

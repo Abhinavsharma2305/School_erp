@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Export Subjects
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Export Subjects
+
+</h2>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <label class="form-label">
+
+                Class
+
+            </label>
+
+            <select name="class_name" class="form-select" required>
+
+                <option value="">
+
+                    Select Class
+
+                </option>
+
+                {% for cls in classes %}
+
+                <option value="{{ cls[0] }}">
+
+                    {{ cls[0] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit" class="btn btn-success mt-3">
+
+                Export CSV
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

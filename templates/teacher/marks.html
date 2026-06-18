@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Marks
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Add Marks
+
+</h2>
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="alert alert-info">
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="load">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Assignment
+
+                    </label>
+
+                    <select name="assignment" class="form-select" required>
+
+                        <option value="">
+
+                            Select Assignment
+
+                        </option>
+
+                        {% for a in assignments %}
+
+                        <option value="{{ a[0] }}|{{ a[1] }}|{{ a[2] }}" {% if selected_assignment==a[0] ~ '|' ~ a[1]
+                            ~ '|' ~ a[2] %} selected {% endif %}>
+
+                            Class {{ a[0] }}
+                            - {{ a[1] }}
+                            - {{ a[3] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Exam
+
+                    </label>
+
+                    <select name="exam_id" class="form-select" required>
+
+                        <option value="">
+
+                            Select Exam
+
+                        </option>
+
+                        {% for exam in exams %}
+
+                        <option value="{{ exam[0] }}" {% if selected_exam_id|string==exam[0]|string %} selected {% endif
+                            %}>
+
+                            {{ exam[1] }}
+                            (Out of {{ exam[2] }})
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-4">
+
+                <button class="btn btn-primary">
+
+                    Load Students
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if selected_exam %}
+
+<div class="card shadow mt-4">
+
+    <div class="card-body">
+
+        <h4>
+
+            {{ selected_exam[0] }}
+
+        </h4>
+
+        <h5>
+
+            Maximum Marks:
+            {{ selected_exam[1] }}
+
+        </h5>
+
+
+        {% if students %}
+
+        <form method="POST">
+
+            <input type="hidden" name="action" value="save">
+
+            <input type="hidden" name="assignment" value="{{ selected_assignment }}">
+
+            <input type="hidden" name="exam_id" value="{{ selected_exam_id }}">
+
+            <table class="table table-bordered mt-3">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student ID</th>
+
+                        <th>Student Name</th>
+
+                        <th>Marks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ student[0] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ student[1] }}
+
+                        </td>
+
+                        <td>
+
+                            <input type="number" name="marks_{{ student[0] }}" class="form-control" min="0"
+                                max="{{ selected_exam[1] }}" value="{{ student[2] if student[2] is not none else '' }}"
+                                required>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <button class="btn btn-success">
+
+                Save Marks
+
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

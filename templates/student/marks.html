@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block title %}
+View Marks
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    View Marks
+
+</h2>
+
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Select Exam
+
+                    </label>
+
+                    <select name="exam_id" class="form-select" required>
+
+                        <option value="">
+
+                            Select Exam
+
+                        </option>
+
+                        {% for exam in exams %}
+
+                        <option value="{{ exam[0] }}" {% if selected_exam|string==exam[0]|string %} selected {% endif
+                            %}>
+
+                            {{ exam[1] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="mt-4">
+
+                <button class="btn btn-primary">
+
+                    View Marks
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if marks %}
+
+<div class="card shadow mt-4">
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Subject</th>
+
+                    <th>Obtained Marks</th>
+
+                    <th>Maximum Marks</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for mark in marks %}
+
+                <tr>
+
+                    <td>
+
+                        {{ mark[0] }}
+
+                    </td>
+
+                    <td>
+
+                        {{ mark[1] }}
+
+                    </td>
+
+                    <td>
+
+                        {{ mark[2] }}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+            <tfoot>
+
+                <tr class="table-success">
+
+                    <th>Total</th>
+
+                    <th>
+
+                        {{ total_obtained }}
+
+                    </th>
+
+                    <th>
+
+                        {{ total_maximum }}
+
+                    </th>
+
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% elif selected_exam %}
+
+<div class="alert alert-warning mt-4">
+
+    No marks available for this exam.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block title %}
+View Timetable
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    View Timetable
+
+</h2>
+
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Search Timetable
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+
+                        Class
+
+                    </label>
+
+                    <select name="class_name" class="form-select" required>
+
+                        <option value="">
+                            Select Class
+                        </option>
+
+                        {% for i in range(1,13) %}
+
+                        <option value="{{ i }}">
+
+                            {{ i }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <label class="form-label">
+
+                        Section
+
+                    </label>
+
+                    <select name="section" class="form-select" required>
+
+                        <option value="">
+                            Select Section
+                        </option>
+
+                        <option value="A">A</option>
+
+                        <option value="B">B</option>
+
+                        <option value="C">C</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-4 d-flex align-items-end">
+
+                    <button type="submit" class="btn btn-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if timetable %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        Timetable
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Day</th>
+
+                        <th>Subject</th>
+
+                        <th>Teacher</th>
+
+                        <th>Start Time</th>
+
+                        <th>End Time</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in timetable %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ row[0] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ row[1] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ row[2] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ row[3] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ row[4] }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

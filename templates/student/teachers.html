@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Teachers
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    My Teachers
+
+</h2>
+
+<div class="alert alert-info">
+
+    Class {{ class_name }} - {{ section }}
+
+</div>
+
+{% if teachers %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Teacher Name</th>
+
+                        <th>Department</th>
+
+                        <th>Subject</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for teacher in teachers %}
+
+                    <tr>
+
+                        <td>{{ teacher[0] }}</td>
+
+                        <td>{{ teacher[1] }}</td>
+
+                        <td>{{ teacher[2] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+    No teachers assigned.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

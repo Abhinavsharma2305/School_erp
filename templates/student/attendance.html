@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Attendance
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    My Attendance
+
+</h2>
+
+{% if attendance_records %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Subject</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in attendance_records %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ row[0] }}
+
+                        </td>
+
+                        <td>
+
+                            {{ row[1] }}
+
+                        </td>
+
+                        <td>
+
+                            {% if row[2] == 'Present' %}
+
+                            <span class="badge bg-success">
+
+                                Present
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-danger">
+
+                                Absent
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+    No attendance records found.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

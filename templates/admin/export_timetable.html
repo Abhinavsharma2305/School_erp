@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Export Timetable
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Export Timetable
+
+</h2>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Class
+
+                    </label>
+
+                    <select name="class_name" class="form-select" required>
+
+                        {% for row in classes %}
+
+                        <option value="{{ row[0] }}">
+
+                            {{ row[0] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+
+                        Section
+
+                    </label>
+
+                    <select name="section" class="form-select" required>
+
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-success mt-4">
+
+                Export CSV
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

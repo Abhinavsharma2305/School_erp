@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Exam
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Add Exam
+
+</h2>
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="alert alert-info">
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Exam Name
+
+                </label>
+
+                <input type="text" name="exam_name" class="form-control" placeholder="Example: Unit Test 1" required>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+
+                Add Exam
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

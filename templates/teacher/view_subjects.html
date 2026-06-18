@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Subjects
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    My Subjects
+
+</h2>
+
+{% if subjects %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Subject</th>
+
+                        <th>Class</th>
+
+                        <th>Section</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for subject in subjects %}
+
+                    <tr>
+
+                        <td>{{ subject[0] }}</td>
+
+                        <td>{{ subject[1] }}</td>
+
+                        <td>{{ subject[2] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+    No subjects assigned.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

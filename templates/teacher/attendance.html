@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Mark Attendance
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Mark Attendance
+
+</h2>
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Select Class
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <label>
+
+                        Class
+
+                    </label>
+
+                    <select name="class_name" class="form-select" required>
+
+                        {% for item in assignments %}
+
+                        <option value="{{ item[0] }}">
+
+                            {{ item[0] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <label>
+
+                        Section
+
+                    </label>
+
+                    <select name="section" class="form-select" required>
+
+                        {% for item in assignments %}
+
+                        <option value="{{ item[1] }}">
+
+                            {{ item[1] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <label>
+
+                        Subject
+
+                    </label>
+
+                    <select name="subject_id" class="form-select" required>
+
+                        {% for item in assignments %}
+
+                        <option value="{{ item[2] }}">
+
+                            {{ item[3] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-3 d-flex align-items-end">
+
+                    <button type="submit" name="load_students" class="btn btn-primary">
+
+                        Load Students
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if students %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        Mark Attendance
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <input type="hidden" name="class_name" value="{{ selected_class }}">
+
+            <input type="hidden" name="section" value="{{ selected_section }}">
+
+            <input type="hidden" name="subject_id" value="{{ selected_subject }}">
+
+            <table class="table table-bordered">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Present</th>
+
+                        <th>Absent</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ student[1] }}
+
+                            <input type="hidden" name="student_id" value="{{ student[0] }}">
+
+                        </td>
+
+                        <td>
+
+                            <input type="radio" name="status_{{ student[0] }}" value="Present" required>
+
+                        </td>
+
+                        <td>
+
+                            <input type="radio" name="status_{{ student[0] }}" value="Absent">
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <button type="submit" name="save_attendance" class="btn btn-success">
+
+                Save Attendance
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

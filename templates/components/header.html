@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<div class="header">
+
+    <h2>ERP</h2>
+
+    <div class="header-right">
+
+        Welcome,
+
+        {{ session['username'] }}
+
+        ({{ session['role']|title }})
+
+        <a href="{{ url_for('logout') }}">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>

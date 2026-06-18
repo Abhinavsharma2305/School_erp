@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Timetable
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Create Timetable
+
+</h2>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-success">
+    {{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label>Class</label>
+
+                <select name="class_name" class="form-select" required>
+
+                    {% for i in range(1,13) %}
+                    <option value="{{ i }}">
+                        {{ i }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label>Section</label>
+
+                <select name="section" class="form-select" required>
+
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label>Subject</label>
+
+                <select name="subject_id" class="form-select" required>
+
+                    {% for subject in subjects %}
+
+                    <option value="{{ subject[0] }}">
+
+                        {{ subject[1] }}
+                        (Class {{ subject[2] }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label>Teacher</label>
+
+                <select name="teacher_id" class="form-select" required>
+
+                    {% for teacher in teachers %}
+
+                    <option value="{{ teacher[0] }}">
+
+                        {{ teacher[1] }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label>Day</label>
+
+                <select name="day" class="form-select" required>
+
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label>Start Time</label>
+
+                <input type="time" name="start_time" class="form-control" required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label>End Time</label>
+
+                <input type="time" name="end_time" class="form-control" required>
+
+            </div>
+
+
+            <button class="btn btn-primary">
+
+                Create Timetable
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

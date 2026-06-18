@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Teacher
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Add Teacher
+
+</h2>
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="alert alert-info">
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Teacher Name
+
+                </label>
+
+                <input type="text" name="full_name" class="form-control" required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Email
+
+                </label>
+
+                <input type="email" name="email" class="form-control" required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Phone Number
+
+                </label>
+
+                <input type="text" name="phone" class="form-control" required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Department
+
+                </label>
+
+                <select name="department" class="form-select" required>
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    <option value="Mathematics">
+                        Mathematics
+                    </option>
+
+                    <option value="Science">
+                        Science
+                    </option>
+
+                    <option value="English">
+                        English
+                    </option>
+
+                    <option value="Social Studies">
+                        Social Studies
+                    </option>
+
+                    <option value="Computer Science">
+                        Computer Science
+                    </option>
+
+                    <option value="Physical Education">
+                        Physical Education
+                    </option>
+
+                    <option value="Arts">
+                        Arts
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Username
+
+                </label>
+
+                <input type="text" name="username" class="form-control" required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+
+                    Password
+
+                </label>
+
+                <input type="password" name="password" class="form-control" required>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-primary">
+
+                Add Teacher
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

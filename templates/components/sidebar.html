@@ -1,0 +1,214 @@
+<div class="sidebar">
+
+    {% if session['role']=='admin' %}
+
+    <a href="{{ url_for('admin_profile') }}">
+        Profile
+    </a>
+
+    <a href="{{ url_for('add_student') }}">
+        Add Student
+    </a>
+    <a href="{{ url_for('view_students') }}">
+        View Students
+    </a>
+    <a href="{{ url_for('add_teacher') }}">
+        Add Teacher
+    </a>
+    <a href="{{ url_for('view_teachers') }}">
+        View Teachers
+    </a>
+
+    <a href="{{ url_for('add_subject') }}">
+        Add Subject
+    </a>
+
+    <a href="{{ url_for('admin_view_subjects') }}">
+        View Subjects
+    </a>
+    <a href="{{ url_for('add_timetable') }}">
+        Add Timetable
+    </a>
+
+    <a href="{{ url_for('view_timetable') }}">
+        View Timetable
+    </a>
+
+    <a href="{{ url_for('add_exam') }}">
+        Add Exam
+    </a>
+
+    <a href="{{ url_for('view_exam') }}">
+        View Exams
+    </a>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('export_students') }}" class="nav-link">
+
+            Export Students
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('import_students') }}" class="nav-link">
+
+            Import Students
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('export_teachers') }}" class="nav-link">
+
+
+
+            Export Teachers
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('import_teachers') }}" class="nav-link">
+
+            Import Teachers
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('export_subjects') }}" class="nav-link">
+
+            <i class="fas fa-file-export me-2"></i>
+
+            Export Subjects
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('import_subjects') }}" class="nav-link">
+
+            <i class="fas fa-file-import me-2"></i>
+
+            Import Subjects
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('export_timetable') }}" class="nav-link">
+
+            Export Timetable
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('import_timetable') }}" class="nav-link">
+
+            Import Timetable
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('export_marks') }}" class="nav-link">
+
+            Export Marks
+
+        </a>
+
+    </li>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('import_marks') }}" class="nav-link">
+
+            Import Marks
+
+        </a>
+
+    </li>
+    {% endif %}
+
+
+    {% if session['role']=='teacher' %}
+
+    <a href="{{ url_for('teacher_profile') }}">
+        Profile
+    </a>
+
+    <a href="{{ url_for('mark_attendance') }}">
+        Attendance
+    </a>
+
+    <a href="{{ url_for('add_marks') }}">
+        Add Marks
+    </a>
+
+    <a href="{{ url_for('teacher_view_students') }}">
+        View Students
+    </a>
+
+    <a href="{{ url_for('teacher_view_subjects') }}">
+        View Subjects
+    </a>
+
+    <a href="{{ url_for('teacher_view_timetable') }}">
+        View Timetable
+    </a>
+    {% endif %}
+
+
+    {% if session['role']=='student' %}
+
+    <a href="{{ url_for('student_profile')}}">
+        Profile
+    </a>
+
+    <a href="{{ url_for('student_view_attendance') }}">
+        View Attendance
+    </a>
+
+    <li class="nav-item">
+
+        <a href="{{ url_for('student_view_marks') }}" class="nav-link">
+
+            View Marks
+
+        </a>
+
+    </li>
+
+    <a href="{{ url_for('student_view_subjects') }}">
+        View Subjects
+    </a>
+    <a href="{{ url_for('student_view_teachers') }}">
+        View Teachers
+    </a>
+
+    <a href="{{ url_for('student_view_timetable') }}">
+        View Timetable
+    </a>
+
+    {% endif %}
+
+</div>

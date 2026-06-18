@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}
+View Students
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    View Students
+
+</h2>
+
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        Select Class
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-5">
+
+                    <label class="form-label">
+
+                        Class
+
+                    </label>
+
+                    <select name="class_name" class="form-select" required>
+
+                        <option value="">
+                            Select Class
+                        </option>
+
+                        {% for item in assigned_classes %}
+
+                        <option value="{{ item[0] }}">
+
+                            {{ item[0] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-5">
+
+                    <label class="form-label">
+
+                        Section
+
+                    </label>
+
+                    <select name="section" class="form-select" required>
+
+                        <option value="">
+                            Select Section
+                        </option>
+
+                        {% for item in assigned_classes %}
+
+                        <option value="{{ item[1] }}">
+
+                            {{ item[1] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-2 d-flex align-items-end">
+
+                    <button class="btn btn-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+{% if students %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        Students List
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Name</th>
+
+                        <th>Phone</th>
+
+                        <th>Email</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ student[0] }}</td>
+
+                        <td>{{ student[1] }}</td>
+
+                        <td>{{ student[2] }}</td>
+
+                        <td>{{ student[3] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
